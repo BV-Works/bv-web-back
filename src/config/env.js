@@ -13,6 +13,7 @@ const requiredEnv = [
   'PASSWORD_RESET_SECRET',
   'RESEND_API_KEY',
   'MAIL_FROM',
+  'CONTACT_EMAIL',
 ];
 
 requiredEnv.forEach((key) => {
@@ -44,6 +45,7 @@ export const env = {
   resendApiKey: process.env.RESEND_API_KEY,
 
   mailFrom: process.env.MAIL_FROM,
+  contactEmail: process.env.CONTACT_EMAIL,
 
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',

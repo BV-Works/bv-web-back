@@ -25,7 +25,7 @@ import YAML from 'yamljs';
 // const fs = require("fs");
 
 const app = express();
-
+app.set('trust proxy', 1);
 //--------------------------------------
 // DECLARACIONES DE USO EN NUESTRA APP:
 
@@ -57,11 +57,13 @@ app.use(apiLimiter); // Limitar la cantidad de solicitudes que un cliente puede 
 import authRoutes from './routes/auth.routes.js';
 import usersRoutes from './routes/users.routes.js';
 import profilesRoutes from './routes/profiles.routes.js';
+import contactRoutes from './routes/contact.routes.js';
 import systemRoutes from './routes/system.routes.js';
 
 app.use('/auth', authRoutes);
 app.use('/users', usersRoutes);
 app.use('/profiles', profilesRoutes);
+app.use('/contact', contactRoutes);
 app.use('/system', systemRoutes);
 // --------------------------------------
 // RUTAS DE PRUEBA:

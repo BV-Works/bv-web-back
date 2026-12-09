@@ -3,14 +3,23 @@ import { env } from '../config/env.js';
 
 const resend = new Resend(env.resendApiKey);
 
-export const sendEmail = async ({ to, subject, html, text }) => {
-  await resend.emails.send({
+export const sendEmail = async ({ to, subject, html, text, replyTo }) => {
+  const { data, error } = await resend.emails.send({
     from: env.mailFrom,
     to,
     subject,
     html,
     text,
+    ...(replyTo && { replyTo }),
   });
+
+  if (error) {
+    console.error('Resend email error:', error);
+
+    throw new Error('Email delivery failed');
+  }
+
+  return data;
 };
 
 export const sendResetPasswordEmail = async ({ to, resetUrl }) => {
