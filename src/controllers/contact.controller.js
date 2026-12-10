@@ -1,6 +1,7 @@
 import { sendEmail } from '../services/mail.service.js';
 import { env } from '../config/env.js';
 import { successResponse } from '../utils/apiResponse.js';
+import { verifyTurnstileToken } from '../services/turnstile.service.js';
 
 // --------------------------------------
 // CONTACT FORM
@@ -28,7 +29,7 @@ const escapeHtml = (value) => {
 
 export const submitContact = async (req, res, next) => {
   try {
-    const { name, email, subject, message, website } = req.body;
+    const { name, email, subject, message, website, turnstileToken } = req.body;
 
     // HONEYPOT
     // If filled, silently discard the submission.
@@ -36,6 +37,11 @@ export const submitContact = async (req, res, next) => {
     if (website?.trim()) {
       return res.json(successResponse(null, 'Message sent successfully'));
     }
+
+    await verifyTurnstileToken({
+      token: turnstileToken,
+      remoteIp: req.ip,
+    });
 
     const contactReason = CONTACT_REASONS[subject] || 'Sin especificar';
 

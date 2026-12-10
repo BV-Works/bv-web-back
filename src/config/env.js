@@ -14,6 +14,7 @@ const requiredEnv = [
   'RESEND_API_KEY',
   'MAIL_FROM',
   'CONTACT_EMAIL',
+  'TURNSTILE_SECRET_KEY',
 ];
 
 requiredEnv.forEach((key) => {
@@ -46,6 +47,12 @@ export const env = {
 
   mailFrom: process.env.MAIL_FROM,
   contactEmail: process.env.CONTACT_EMAIL,
+
+  turnstileSecretKey: process.env.TURNSTILE_SECRET_KEY,
+  turnstileAllowedHostnames:
+    process.env.NODE_ENV === 'production'
+      ? ['bajovigilancia.com', 'www.bajovigilancia.com']
+      : ['localhost'],
 
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',

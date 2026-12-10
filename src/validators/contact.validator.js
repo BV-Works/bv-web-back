@@ -69,6 +69,22 @@ export const contactValidator = [
     .custom((value) => value === true || value === 'true')
     .withMessage('Privacy policy acknowledgement is required'),
 
+  // TURNSTILE TOKEN (REQUIRED UNLESS HONEYPOT IS FILLED)
+  body('turnstileToken')
+    .if(
+      (value, { req }) =>
+        !(typeof req.body.website === 'string' && req.body.website.trim()),
+    )
+    .isString()
+    .withMessage('Turnstile token must be a string')
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage('Turnstile token is required')
+    .bail()
+    .isLength({ max: 2048 })
+    .withMessage('Turnstile token must not exceed 2048 characters'),
+
   // HONEYPOT
   // A filled field is intentionally not rejected here.
   // It will be handled silently by the contact controller.
